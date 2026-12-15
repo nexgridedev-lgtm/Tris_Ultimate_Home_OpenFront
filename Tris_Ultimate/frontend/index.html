@@ -7,26 +7,26 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="menu-page">
+    <!-- Barra di navigazione globale: resta visibile in tutte le sezioni. -->
+    <header class="home-header" id="siteNav">
+        <button class="home-brand" id="homeBrand" type="button" aria-label="Tris Ultimate - torna alla home">
+            <span class="brand-emblem" aria-hidden="true"><span>×</span><span>○</span></span>
+            <span class="brand-name">TRIS<span>ULTIMATE</span><small>BY NEXGRIDE <span class="brand-version">ALPHA 0.3</span></small></span>
+        </button>
+        <nav class="home-nav" aria-label="Navigazione principale">
+            <button class="home-nav-link is-active" id="homeNavPlay" type="button">GIOCA</button>
+            <button class="home-nav-link" id="homeNavShop" type="button">SKIN</button>
+            <button class="home-nav-link" id="homeNavTournament" type="button">TORNEI</button>
+            <button class="home-nav-link" id="homeNavRules" type="button">REGOLE</button>
+        </nav>
+        <button class="home-guest" id="authButton" type="button" title="Accedi o registrati">
+            <span class="home-guest-indicator"></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+            <span id="authLabel">OSPITE</span>
+        </button>
+    </header>
     <!-- Home desktop ispirata all'impostazione delle lobby strategiche, con identità Tris Ultimate. -->
     <div class="container menu-container home-shell" id="homeMenu">
-        <header class="home-header">
-            <button class="home-brand" id="homeBrand" type="button" aria-label="Tris Ultimate - torna alla home">
-                <span class="brand-emblem" aria-hidden="true"><span>×</span><span>○</span></span>
-                <span class="brand-name">TRIS<span>ULTIMATE</span><small>BY NEXGRIDE <span class="brand-version">ALPHA 0.3</span></small></span>
-            </button>
-            <nav class="home-nav" aria-label="Navigazione principale">
-                <button class="home-nav-link is-active" id="homeNavPlay" type="button">GIOCA</button>
-                <button class="home-nav-link" id="homeNavShop" type="button">SKIN</button>
-                <button class="home-nav-link" id="homeNavTournament" type="button">TORNEI</button>
-                <button class="home-nav-link" id="homeNavRules" type="button">REGOLE</button>
-            </nav>
-            <div class="home-guest" title="Le partite locali non richiedono un account">
-                <span class="home-guest-indicator"></span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
-                <span>OSPITE</span>
-            </div>
-        </header>
-
         <main class="home-main">
             <div class="home-ambient-x" aria-hidden="true">×</div>
             <div class="home-ambient-o" aria-hidden="true">○</div>
@@ -53,28 +53,11 @@
                     <span class="home-feature-caption">PENSA AVANTI. VINCI IN GRANDE.</span>
                 </div>
 
-                <div class="home-side-features">
-                    <button class="home-side-card home-bot-card" id="homeSideTraining" type="button">
-                        <span class="home-card-top"><span class="home-card-chip">ALLENAMENTO</span><span class="home-side-arrow" aria-hidden="true">↗</span></span>
-                        <span class="home-bot-graphic" aria-hidden="true"><svg viewBox="0 0 120 105" fill="none"><rect x="19" y="27" width="82" height="61" rx="16" stroke="currentColor" stroke-width="5"/><path d="M60 13v14M49 13h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="36" y="48" width="17" height="9" rx="4.5" fill="currentColor"/><rect x="67" y="48" width="17" height="9" rx="4.5" fill="currentColor"/><path d="M43 72h34" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-                        <span class="home-side-copy"><strong>SFIDA IL BOT</strong><small>3 livelli di difficoltà</small></span>
-                    </button>
-                    <button class="home-side-card home-tournament-card" id="homeSideTournament" type="button">
-                        <span class="home-card-top"><span class="home-card-chip amber">IN SVILUPPO</span><span class="home-side-arrow" aria-hidden="true">↗</span></span>
-                        <span class="home-trophy-graphic" aria-hidden="true"><svg viewBox="0 0 110 110" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"><path d="M35 19h40v24c0 20-9 30-20 30S35 63 35 43V19Z"/><path d="M35 29H19v10c0 12 7 18 18 18M75 29h16v10c0 12-7 18-18 18M55 74v15M35 91h40" stroke-linecap="round"/></svg></span>
-                        <span class="home-side-copy"><strong>TORNEI</strong><small>Competizioni in arrivo</small></span>
-                    </button>
-                </div>
             </section>
 
             <section class="home-actions" aria-label="Avvia una partita">
                 <button id="newGame" type="button" class="home-primary-action"><span class="home-action-icon" aria-hidden="true">▶</span> GIOCA ORA <span class="home-action-arrow" aria-hidden="true">↗</span></button>
                 <button id="homeBot" type="button" class="home-training-action"><span class="home-action-icon" aria-hidden="true">⚡</span> CONTRO IL BOT <span class="home-action-arrow" aria-hidden="true">↗</span></button>
-            </section>
-            <section class="home-quick-actions" aria-label="Scorciatoie">
-                <button id="homeQuickLocal" type="button"><span class="home-quick-icon" aria-hidden="true">× ○</span> PARTITA LOCALE <span aria-hidden="true">↗</span></button>
-                <button id="skinShop" type="button"><span class="home-quick-icon" aria-hidden="true">✦</span> NEGOZIO SKIN <span aria-hidden="true">↗</span></button>
-                <button id="homeQuickRules" type="button"><span class="home-quick-icon" aria-hidden="true">?</span> COME SI GIOCA <span aria-hidden="true">↗</span></button>
             </section>
             <footer class="home-footer"><span>© 2026 NEXGRIDE · TRIS ULTIMATE</span><span>VERSIONE DESKTOP · ALPHA</span></footer>
         </main>
@@ -92,6 +75,25 @@
                 <li>Se la griglia di destinazione è chiusa, puoi giocare in <strong>una qualsiasi griglia aperta</strong>.</li>
             </ol>
             <button id="homeRulesPlay" type="button" class="home-primary-action">HO CAPITO · GIOCA ORA ↗</button>
+        </section>
+    </div>
+
+    <div class="home-rules-backdrop" id="authOverlay" hidden>
+        <section class="home-rules-modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <div class="home-rules-header"><span class="home-eyebrow" id="authTitle">ACCESSO</span><button id="authClose" type="button" aria-label="Chiudi">✕</button></div>
+            <form id="authForm" autocomplete="off">
+                <label class="auth-field">
+                    <span>USERNAME</span>
+                    <input type="text" id="authUsername" minlength="3" maxlength="20" required placeholder="es. giocatore_1">
+                </label>
+                <label class="auth-field">
+                    <span>PASSWORD</span>
+                    <input type="password" id="authPassword" minlength="6" required placeholder="minimo 6 caratteri">
+                </label>
+                <p class="auth-message" id="authMessage" role="alert"></p>
+                <button type="submit" class="home-primary-action" id="authSubmit">ACCEDI</button>
+            </form>
+            <button type="button" class="auth-toggle" id="authToggle">Non hai un account? Registrati</button>
         </section>
     </div>
 
@@ -165,9 +167,22 @@
     </div>
 
     <div class="game-page" id="gamePage" style="display: none;">
+        <div class="game-brand-bar">
+            <div class="game-brand">
+                <span class="brand-emblem brand-emblem-small" aria-hidden="true"><span>×</span><span>○</span></span>
+                <span class="brand-name">TRIS<span>ULTIMATE</span><small>BY NEXGRIDE <span class="brand-version">ALPHA 0.3</span></small></span>
+            </div>
+        </div>
+        <div class="ad-slot ad-side ad-side-left" aria-label="Spazio pubblicitario laterale">
+            <span class="ad-label">PUBBLICITÀ</span>
+            <span class="ad-size">160 × 600</span>
+        </div>
+        <div class="ad-slot ad-side ad-side-right" aria-label="Spazio pubblicitario laterale">
+            <span class="ad-label">PUBBLICITÀ</span>
+            <span class="ad-size">160 × 600</span>
+        </div>
         <div class="top-bar">
             <button id="backToMenu" class="back-btn">← Menu</button>
-            <h1>Tris Ultimate</h1>
             <div class="timer-display" id="timerDisplay" style="display: none;">
                 <span id="timerValue">30</span>s
             </div>

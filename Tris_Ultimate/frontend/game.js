@@ -60,7 +60,6 @@ class UltimateTrisGame {
         this.modeTournamentButton = document.getElementById('modeTournament');
         this.backToMenuFromModesButton = document.getElementById('backToMenuFromModes');
         this.backToMenuFromTournamentButton = document.getElementById('backToMenuFromTournament');
-        this.skinShopButton = document.getElementById('skinShop');
         this.startGameButton = document.getElementById('startGame');
         this.backToMenuButton = document.getElementById('backToMenu');
         this.backToMenuFromSettingsButton = document.getElementById('backToMenuFromSettings');
@@ -72,15 +71,23 @@ class UltimateTrisGame {
         this.homeNavTournament = document.getElementById('homeNavTournament');
         this.homeNavRules = document.getElementById('homeNavRules');
         this.homeBotButton = document.getElementById('homeBot');
-        this.homeQuickLocalButton = document.getElementById('homeQuickLocal');
-        this.homeSideTrainingButton = document.getElementById('homeSideTraining');
-        this.homeSideTournamentButton = document.getElementById('homeSideTournament');
-        this.homeQuickRulesButton = document.getElementById('homeQuickRules');
         this.homeRulesOverlay = document.getElementById('homeRulesOverlay');
         this.homeRulesCloseButton = document.getElementById('homeRulesClose');
         this.homeRulesPlayButton = document.getElementById('homeRulesPlay');
+        this.authButton = document.getElementById('authButton');
+        this.authLabel = document.getElementById('authLabel');
+        this.authOverlay = document.getElementById('authOverlay');
+        this.authForm = document.getElementById('authForm');
+        this.authUsername = document.getElementById('authUsername');
+        this.authPassword = document.getElementById('authPassword');
+        this.authSubmit = document.getElementById('authSubmit');
+        this.authToggle = document.getElementById('authToggle');
+        this.authClose = document.getElementById('authClose');
+        this.authMessage = document.getElementById('authMessage');
+        this.authMode = 'login';
 
         this.initializeHomePreview();
+        this.initializeAuth();
 
         this.initializeNavigation();
         this.initializeSettings();
@@ -101,7 +108,6 @@ class UltimateTrisGame {
         this.modeTournamentButton.addEventListener('click', () => this.showTournament());
         this.backToMenuFromModesButton.addEventListener('click', () => this.showMenu());
         this.backToMenuFromTournamentButton.addEventListener('click', () => this.showMenu());
-        this.skinShopButton.addEventListener('click', () => this.showShop());
         this.startGameButton.addEventListener('click', () => this.initGameStart());
         this.backToMenuButton.addEventListener('click', () => this.showMenu());
         this.backToMenuFromSettingsButton.addEventListener('click', () => this.showMenu());
@@ -109,15 +115,11 @@ class UltimateTrisGame {
 
         // Collegamenti della nuova home alle schermate già esistenti.
         this.homeBrand.addEventListener('click', () => this.showMenu());
-        this.homeNavPlay.addEventListener('click', () => this.showModeSelect());
+        this.homeNavPlay.addEventListener('click', () => this.showMenu());
         this.homeNavShop.addEventListener('click', () => this.showShop());
         this.homeNavTournament.addEventListener('click', () => this.showTournament());
         this.homeBotButton.addEventListener('click', () => this.startModeSetup('training'));
-        this.homeSideTrainingButton.addEventListener('click', () => this.startModeSetup('training'));
-        this.homeQuickLocalButton.addEventListener('click', () => this.startModeSetup('classic'));
-        this.homeSideTournamentButton.addEventListener('click', () => this.showTournament());
         this.homeNavRules.addEventListener('click', () => this.openRules());
-        this.homeQuickRulesButton.addEventListener('click', () => this.openRules());
         this.homeRulesCloseButton.addEventListener('click', () => this.closeRules());
         this.homeRulesPlayButton.addEventListener('click', () => {
             this.closeRules();
@@ -127,8 +129,92 @@ class UltimateTrisGame {
             if (event.target === this.homeRulesOverlay) this.closeRules();
         });
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !this.homeRulesOverlay.hidden) this.closeRules();
+            if (event.key !== 'Escape') return;
+            if (!this.homeRulesOverlay.hidden) this.closeRules();
+            if (!this.authOverlay.hidden) this.closeAuth();
         });
+    }
+
+    // ===== Autenticazione =====
+    initializeAuth() {
+        const saved = localStorage.getItem('trisUser');
+        if (saved) {
+            try {
+                const user = JSON.parse(saved);
+                this.currentUser = user.username;
+                this.authLabel.textContent = user.username.toUpperCase();
+            } catch (err) {
+                localStorage.removeItem('trisUser');
+            }
+        }
+
+        this.authButton.addEventListener('click', () => this.openAuth());
+        this.authClose.addEventListener('click', () => this.closeAuth());
+        this.authOverlay.addEventListener('click', (event) => {
+            if (event.target === this.authOverlay) this.closeAuth();
+        });
+        this.authToggle.addEventListener('click', () => {
+            this.authMode = this.authMode === 'login' ? 'register' : 'login';
+            this.updateAuthForm();
+        });
+        this.authForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            this.submitAuth();
+        });
+    }
+
+    updateAuthForm() {
+        const isRegister = this.authMode === 'register';
+        document.getElementById('authTitle').textContent = isRegister ? 'REGISTRATI' : 'ACCESSO';
+        this.authSubmit.textContent = isRegister ? 'CREA ACCOUNT' : 'ACCEDI';
+        this.authToggle.textContent = isRegister
+            ? 'Hai già un account? Accedi'
+            : 'Non hai un account? Registrati';
+        this.authMessage.textContent = '';
+        this.authMessage.classList.remove('ok');
+    }
+
+    openAuth() {
+        this.authMode = 'login';
+        this.authForm.reset();
+        this.updateAuthForm();
+        this.authOverlay.hidden = false;
+        this.authUsername.focus();
+    }
+
+    closeAuth() {
+        this.authOverlay.hidden = true;
+    }
+
+    async submitAuth() {
+        const username = this.authUsername.value.trim();
+        const password = this.authPassword.value;
+        this.authMessage.textContent = '';
+        this.authSubmit.disabled = true;
+
+        try {
+            const response = await fetch(`/api/auth/${this.authMode}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Errore durante autenticazione');
+            }
+
+            this.currentUser = data.user.username;
+            localStorage.setItem('trisUser', JSON.stringify(data.user));
+            this.authLabel.textContent = data.user.username.toUpperCase();
+            this.authMessage.textContent = this.authMode === 'register' ? 'Account creato!' : 'Benvenuto!';
+            this.authMessage.classList.add('ok');
+            setTimeout(() => this.closeAuth(), 600);
+        } catch (err) {
+            this.authMessage.textContent = err.message;
+        } finally {
+            this.authSubmit.disabled = false;
+        }
     }
 
     startModeSetup(mode) {
@@ -137,12 +223,15 @@ class UltimateTrisGame {
     }
 
     openRules() {
+        this.rulesReturnSection = this.navSection || 'play';
         this.homeRulesOverlay.hidden = false;
+        this.setActiveNav('rules');
         this.homeRulesCloseButton.focus();
     }
 
     closeRules() {
         this.homeRulesOverlay.hidden = true;
+        this.setActiveNav(this.rulesReturnSection || 'play');
     }
 
     // Anteprima esclusivamente decorativa: non modifica lo stato di gioco.
@@ -200,10 +289,23 @@ class UltimateTrisGame {
         this.closeRules();
     }
 
+    setActiveNav(section) {
+        this.navSection = section;
+        const links = {
+            play: this.homeNavPlay,
+            shop: this.homeNavShop,
+            tournament: this.homeNavTournament,
+            rules: this.homeNavRules
+        };
+        Object.values(links).forEach(link => link.classList.remove('is-active'));
+        if (links[section]) links[section].classList.add('is-active');
+    }
+
     showMenu() {
         this.hideAllContainers();
         this.menuContainer.style.display = 'block';
         this.body.className = 'menu-page';
+        this.setActiveNav('play');
         this.stopTimer();
     }
 
@@ -211,6 +313,7 @@ class UltimateTrisGame {
         this.hideAllContainers();
         this.modeContainer.style.display = 'block';
         this.body.className = 'menu-page';
+        this.setActiveNav('play');
         this.stopTimer();
     }
 
@@ -219,6 +322,7 @@ class UltimateTrisGame {
         this.settingsContainer.style.display = 'block';
         this.botDifficultyContainer.style.display = this.gameMode === 'training' ? 'block' : 'none';
         this.body.className = 'menu-page';
+        this.setActiveNav('play');
     }
 
     initGameStart() {
@@ -268,6 +372,7 @@ class UltimateTrisGame {
     startGame() {
         this.coinOverlay.style.display = 'none';
         this.gamePage.style.display = 'flex';
+        this.setActiveNav('play');
 
         // Mostra/nascondi timer
         this.timerDisplay.style.display = this.timerEnabled ? 'block' : 'none';
@@ -442,6 +547,7 @@ class UltimateTrisGame {
         this.hideAllContainers();
         this.shopContainer.style.display = 'block';
         this.body.className = 'menu-page';
+        this.setActiveNav('shop');
         this.stopTimer();
     }
 
@@ -449,6 +555,7 @@ class UltimateTrisGame {
         this.hideAllContainers();
         this.tournamentContainer.style.display = 'block';
         this.body.className = 'menu-page';
+        this.setActiveNav('tournament');
         this.stopTimer();
     }
 

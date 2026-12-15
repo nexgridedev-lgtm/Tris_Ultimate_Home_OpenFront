@@ -74,6 +74,14 @@ Navigare su `http://localhost:3000`
 
 ## API Endpoints
 
+### Autenticazione
+- `POST /api/auth/register` - Registra un nuovo utente `{ username, password }`
+  - Username: 3-20 caratteri, lettere/numeri/underscore
+  - Password: minimo 6 caratteri, salvata con hash scrypt + salt
+  - Utenti persistiti in `backend/data/users.json` (ignorato da git)
+- `POST /api/auth/login` - Login `{ username, password }`, ritorna `{ user }`
+
+### Partite
 - `POST /api/game/new` - Crea una nuova partita
 - `GET /api/game/:gameId` - Ottieni lo stato della partita
 - `POST /api/game/:gameId/move` - Esegui una mossa
@@ -92,6 +100,14 @@ Navigare su `http://localhost:3000`
 ✅ Punteggio
 ✅ Alternanza chi inizia
 ✅ Backend con API REST
+
+## Hosting su GitHub
+
+- **GitHub Pages** ospita solo file statici: può servire `frontend/` (HTML/CSS/JS) ma **non può eseguire il backend Express**.
+- La registrazione/login richiede un backend attivo. Opzioni:
+  - Ospitare `backend/` su un servizio Node (es. Render, Railway, Fly.io) e configurare il frontend per chiamare quell'URL.
+  - Oppure usare un BaaS (es. Supabase Auth) al posto degli endpoint `/api/auth/*`.
+- Per lo sviluppo locale basta `npm start` in `backend/`: frontend e API sono sullo stesso server.
 
 ## Da Implementare
 

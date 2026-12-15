@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -10,6 +12,38 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 let games = {};
+
+// ===== Autenticazione utenti =====
+const USERS_FILE = path.join(__dirname, 'data', 'users.json');
+const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/;
+
+function loadUsers() {
+    try {
+        return JSON.parse(fs.readFileSync(USERS_FILE, 'utf8'));
+    } catch (err) {
+        return {};
+    }
+}
+
+function saveUsers(users) {
+    fs.mkdirSync(path.dirname(USERS_FILE), { recursive: true });
+    fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+}
+
+function hashPassword(password) {
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+    return { salt, hash };
+}
+
+function verifyPassword(password, salt, expectedHash) {
+    const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+    return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(expectedHash, 'hex'));
+}
+
+function publicUser(username, user) {
+    return { username, createdAt: user.createdAt };
+}
 
 const winConditions = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -60,6 +94,41 @@ function isCellValid(game, gridIndex, cellIndex) {
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/index.html'));
+});
+
+app.post('/api/auth/register', (req, res) => {
+    const { username, password } = req.body || {};
+
+    if (typeof username !== 'string' || !USERNAME_RE.test(username)) {
+        return res.status(400).json({ error: 'Username non valido: 3-20 caratteri, solo lettere, numeri e underscore' });
+    }
+    if (typeof password !== 'string' || password.length < 6) {
+        return res.status(400).json({ error: 'La password deve avere almeno 6 caratteri' });
+    }
+
+    const users = loadUsers();
+    if (users[username]) {
+        return res.status(409).json({ error: 'Username già registrato' });
+    }
+
+    const { salt, hash } = hashPassword(password);
+    users[username] = { salt, hash, createdAt: new Date().toISOString() };
+    saveUsers(users);
+
+    res.status(201).json({ user: publicUser(username, users[username]) });
+});
+
+app.post('/api/auth/login', (req, res) => {
+    const { username, password } = req.body || {};
+
+    const users = loadUsers();
+    const user = users[username];
+
+    if (!user || typeof password !== 'string' || !verifyPassword(password, user.salt, user.hash)) {
+        return res.status(401).json({ error: 'Username o password non corretti' });
+    }
+
+    res.json({ user: publicUser(username, user) });
 });
 
 app.post('/api/game/new', (req, res) => {
