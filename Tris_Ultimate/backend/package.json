@@ -1,0 +1,17 @@
+{
+  "name": "tris-ultimate-backend",
+  "version": "1.0.0",
+  "description": "Backend for Tris Ultimate game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["tris", "tic-tac-toe", "game"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
