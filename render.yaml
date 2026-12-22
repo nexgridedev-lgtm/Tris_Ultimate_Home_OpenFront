@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tris-ultimate
+    runtime: node
+    rootDir: Tris_Ultimate/backend
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Connection string del database Postgres gratuito (es. Neon).
+      # Verrà chiesta durante il deploy del Blueprint (sync: false).
+      - key: DATABASE_URL
+        sync: false

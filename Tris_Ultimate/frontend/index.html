@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tris Ultimate</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+    <!-- Barra di navigazione globale: resta visibile in tutte le sezioni. -->
+    <header class="home-header" id="siteNav">
+        <button class="home-brand" id="homeBrand" type="button" aria-label="Tris Ultimate - torna alla home">
+            <span class="brand-emblem" aria-hidden="true"><span>×</span><span>○</span></span>
+            <span class="brand-name">TRIS<span>ULTIMATE</span><small>BY NEXGRIDE <span class="brand-version">v1.0</span></small></span>
+        </button>
+        <nav class="home-nav" aria-label="Navigazione principale">
+            <button class="home-nav-link is-active" id="homeNavPlay" type="button">GIOCA</button>
+            <button class="home-nav-link" id="homeNavShop" type="button">SKIN</button>
+            <button class="home-nav-link" id="homeNavTournament" type="button">TORNEI</button>
+            <button class="home-nav-link" id="homeNavRules" type="button">REGOLE</button>
+            <button class="home-nav-link" id="homeNavStats" type="button">STATISTICHE</button>
+        </nav>
+        <button class="home-guest" id="authButton" type="button" title="Accedi o registrati">
+            <span class="home-guest-indicator"></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+            <span id="authLabel">OSPITE</span>
+        </button>
+    </header>
+    <!-- Spazi pubblicitari fissi: visibili su home e tutte le schermate menu -->
+    <div class="ad-slot ad-side ad-side-left ad-global" aria-label="Spazio pubblicitario laterale">
+        <span class="ad-label">Pubblicità</span>
+        <span class="ad-size">160 × 600</span>
+    </div>
+    <div class="ad-slot ad-side ad-side-right ad-global" aria-label="Spazio pubblicitario laterale">
+        <span class="ad-label">Pubblicità</span>
+        <span class="ad-size">160 × 600</span>
+    </div>
+    <!-- Home desktop ispirata all'impostazione delle lobby strategiche, con identità Tris Ultimate. -->
+    <div class="container menu-container home-shell" id="homeMenu">
+        <main class="home-main">
+            <div class="home-ambient-x" aria-hidden="true">×</div>
+            <div class="home-ambient-o" aria-hidden="true">○</div>
+            <section class="home-heading" aria-label="Presentazione del gioco">
+                <span class="home-eyebrow"><span class="home-eyebrow-dot"></span> IL TRIS DIVENTA STRATEGIA</span>
+                <h1>OGNI MOSSA <span>CAMBIA IL GIOCO.</span></h1>
+                <p>9 griglie. 81 caselle. Una sola mossa può decidere dove giocherà il tuo avversario.</p>
+            </section>
+
+            <section class="home-feature-layout" aria-label="Modalità e anteprima">
+                <div class="home-hero-card">
+                    <span class="home-feature-tag">MODALITÀ CLASSICA</span>
+                    <span class="home-feature-state"><span></span> DISPONIBILE</span>
+                    <div class="home-hero-copy">
+                        <span class="home-overline">ULTIMATE TIC-TAC-TOE</span>
+                        <h2>DOMINA<br>IL TABELLONE<span>.</span></h2>
+                        <p>Conquista tre griglie in fila.<br>Anticipa ogni mossa.</p>
+                        <span class="home-hero-mini"><span>3 × 3</span> GRIGLIE <i></i> <span>2</span> GIOCATORI</span>
+                    </div>
+                    <div class="home-board-scene" aria-hidden="true">
+                        <div class="home-board-halo"></div>
+                        <div class="home-board-preview" id="homeBoardPreview"></div>
+                    </div>
+                    <span class="home-feature-caption">PENSA AVANTI. VINCI IN GRANDE.</span>
+                </div>
+
+            </section>
+
+            <section class="home-actions" aria-label="Avvia una partita">
+                <button id="newGame" type="button" class="home-primary-action"><span class="home-action-icon" aria-hidden="true">▶</span> GIOCA ORA <span class="home-action-arrow" aria-hidden="true">↗</span></button>
+                <button id="homeBot" type="button" class="home-training-action"><span class="home-action-icon" aria-hidden="true">⚡</span> CONTRO IL BOT <span class="home-action-arrow" aria-hidden="true">↗</span></button>
+            </section>
+            <footer class="home-footer"><span>© 2026 NEXGRIDE · TRIS ULTIMATE</span><span>VERSIONE 1.0 STABILE</span></footer>
+            <div class="ad-slot ad-banner" aria-label="Spazio pubblicitario inferiore">
+                <span class="ad-label ad-label-inline">Pubblicità</span>
+                <span class="ad-size">728 × 90</span>
+            </div>
+        </main>
+    </div>
+
+    <div class="home-rules-backdrop" id="homeRulesOverlay" hidden>
+        <section class="home-rules-modal" role="dialog" aria-modal="true" aria-labelledby="homeRulesTitle">
+            <div class="home-rules-header"><span class="home-eyebrow">GUIDA RAPIDA</span><button id="homeRulesClose" type="button" aria-label="Chiudi le regole">✕</button></div>
+            <h2 id="homeRulesTitle">COME SI GIOCA</h2>
+            <ol>
+                <li>Il campo contiene <strong>9 griglie da 3 × 3</strong>, per un totale di 81 caselle.</li>
+                <li>La posizione in cui giochi indica <strong>la griglia in cui giocherà l'avversario</strong>.</li>
+                <li>Conquista una griglia ottenendo <strong>tre simboli in fila</strong>.</li>
+                <li>Vinci conquistando <strong>tre griglie allineate</strong> sul tabellone grande.</li>
+                <li>Se la griglia di destinazione è chiusa, puoi giocare in <strong>una qualsiasi griglia aperta</strong>.</li>
+            </ol>
+            <button id="homeRulesPlay" type="button" class="home-primary-action">HO CAPITO · GIOCA ORA ↗</button>
+        </section>
+    </div>
+
+    <div class="home-rules-backdrop" id="authOverlay" hidden>
+        <section class="home-rules-modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <div class="home-rules-header"><span class="home-eyebrow" id="authTitle">ACCESSO</span><button id="authClose" type="button" aria-label="Chiudi">✕</button></div>
+            <form id="authForm" autocomplete="off">
+                <label class="auth-field">
+                    <span>USERNAME</span>
+                    <input type="text" id="authUsername" minlength="3" maxlength="20" required placeholder="es. giocatore_1">
+                </label>
+                <label class="auth-field">
+                    <span>PASSWORD</span>
+                    <input type="password" id="authPassword" minlength="6" required placeholder="minimo 6 caratteri">
+                </label>
+                <p class="auth-message" id="authMessage" role="alert"></p>
+                <button type="submit" class="home-primary-action" id="authSubmit">ACCEDI</button>
+            </form>
+            <button type="button" class="auth-toggle" id="authToggle">Non hai un account? Registrati</button>
+        </section>
+    </div>
+
+    <div class="container menu-container" id="modeContainer" style="display: none;">
+        <h1 class="main-title">Scegli la Modalità</h1>
+        <div class="menu-buttons">
+            <button id="modeClassic" class="menu-btn">Classica</button>
+            <button id="modeTraining" class="menu-btn">Allenamento <small>(vs Bot)</small></button>
+            <button id="modeTournament" class="menu-btn secondary">Torneo <small>(presto)</small></button>
+        </div>
+        <button id="backToMenuFromModes" class="menu-btn secondary">← Indietro</button>
+    </div>
+
+    <div class="container settings-container" id="settingsContainer" style="display: none;">
+        <h2>Impostazioni Partita</h2>
+        <div class="rules-section">
+            <h3>Regole del Gioco</h3>
+            <ul class="rules-list">
+                <li>Il tabellone è formato da 9 griglie 3x3</li>
+                <li>La casella scelta determina la griglia attiva dell'avversario</li>
+                <li>Una griglia è conquistata con 3 caselle in fila</li>
+                <li>Vince chi conquista 3 griglie in fila</li>
+                <li>Se la griglia di destinazione è piena, scelta libera</li>
+            </ul>
+        </div>
+        <div class="settings-section">
+            <h3>Opzioni</h3>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="coinEnabled">
+                    Abilita Moneta per turno iniziale
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="timerEnabled">
+                    Abilita Timer
+                </label>
+            </div>
+            <div class="setting-item" id="timerSecondsContainer" style="display: none;">
+                <label for="timerSeconds">Secondi per turno:</label>
+                <input type="number" id="timerSeconds" min="5" max="300" value="30">
+            </div>
+            <div class="setting-item" id="botDifficultyContainer" style="display: none;">
+                <label>Difficoltà Bot:</label>
+                <div class="difficulty-options">
+                    <label><input type="radio" name="botDifficulty" value="easy"> Facile</label>
+                    <label><input type="radio" name="botDifficulty" value="medium" checked> Medio</label>
+                    <label><input type="radio" name="botDifficulty" value="hard"> Difficile</label>
+                </div>
+            </div>
+        </div>
+        <div class="settings-buttons">
+            <button id="startGame" class="menu-btn">Inizia Partita</button>
+            <button id="backToMenuFromSettings" class="menu-btn secondary">← Indietro</button>
+        </div>
+    </div>
+
+    <div class="coin-overlay" id="coinOverlay" style="display: none;">
+        <div class="coin-container">
+            <div class="coin" id="coin">
+                <div class="coin-face coin-front">
+                    <span class="coin-symbol">X</span>
+                </div>
+                <div class="coin-face coin-back">
+                    <span class="coin-symbol">O</span>
+                </div>
+            </div>
+            <p class="coin-text">Decidendo chi inizia...</p>
+        </div>
+    </div>
+
+    <div class="game-page" id="gamePage" style="display: none;">
+        <div class="game-brand-bar">
+            <div class="game-brand">
+                <span class="brand-emblem brand-emblem-small" aria-hidden="true"><span>×</span><span>○</span></span>
+                <span class="brand-name">TRIS<span>ULTIMATE</span><small>BY NEXGRIDE <span class="brand-version">v1.0</span></small></span>
+            </div>
+        </div>
+        <div class="ad-slot ad-side ad-side-left" aria-label="Spazio pubblicitario laterale">
+            <span class="ad-label">PUBBLICITÀ</span>
+            <span class="ad-size">160 × 600</span>
+        </div>
+        <div class="ad-slot ad-side ad-side-right" aria-label="Spazio pubblicitario laterale">
+            <span class="ad-label">PUBBLICITÀ</span>
+            <span class="ad-size">160 × 600</span>
+        </div>
+        <div class="top-bar">
+            <button id="backToMenu" class="back-btn">← Menu</button>
+            <div class="timer-display" id="timerDisplay" style="display: none;">
+                <span id="timerValue">30</span>s
+            </div>
+        </div>
+        <div class="top-buttons">
+            <button id="restart">Ricomincia</button>
+            <button id="undo">Annulla</button>
+        </div>
+        <div class="container game-container">
+            <div class="game-info">
+                <p id="status">Giocatore X inizia</p>
+                <p id="activeGrid">Griglia attiva: Tutte</p>
+            </div>
+            <div class="board" id="board">
+                <!-- 9 griglie generate via JavaScript -->
+            </div>
+            <div class="score">
+                <p>X: <span id="scoreX">0</span></p>
+                <p>O: <span id="scoreO">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container shop-container" id="shopContainer" style="display: none;">
+        <div class="game-header">
+            <button id="backToMenuFromShop" class="back-btn">← Menu</button>
+            <h1>Negozio Skin</h1>
+        </div>
+        <div class="shop-content" id="shopContent">
+            <p class="coming-soon">Caricamento skin...</p>
+        </div>
+    </div>
+
+    <div class="container shop-container" id="statsContainer" style="display: none;">
+        <div class="game-header">
+            <button id="backToMenuFromStats" class="back-btn">← Menu</button>
+            <h1>Statistiche</h1>
+        </div>
+        <div class="shop-content" id="statsContent">
+            <p class="coming-soon">Accedi per vedere le tue statistiche.</p>
+        </div>
+    </div>
+
+    <div class="container shop-container" id="tournamentContainer" style="display: none;">
+        <div class="game-header">
+            <button id="backToMenuFromTournament" class="back-btn">← Menu</button>
+            <h1>Torneo</h1>
+        </div>
+        <div class="shop-content">
+            <p class="coming-soon">Funzionalità in arrivo...</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
